@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — RegX</title>
+<meta name="description" content="Terms of Service for RegX Discord bot.">
+<link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="cursor-glow"></div>
+<nav class="glass-nav" id="navbar">
+  <a href="index.html" class="brand">
+    <img src="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384" alt="RegX" class="brand-avatar">
+    <span>RegX</span>
+  </a>
+  <a href="index.html" class="btn-liquid nav-cta">Back</a>
+</nav>
+<main class="legal-tabs" style="margin-top:130px">
+  <article class="legal-card">
+    <h3>Terms of Service</h3>
+    <p class="legal-updated">Last Updated: October 2026</p>
+    <h4>1. Usage Agreement</h4>
+    <p>By inviting RegX to your server or interacting with the bot, you agree to these Terms. RegX is provided "as is" without warranties of any kind.</p>
+    <h4>2. Acceptable Use</h4>
+    <p>You may not abuse the bot, attempt to exploit bugs or rate limits, or use it for illegal, harmful or harassing activity.</p>
+    <h4>3. Premium Subscriptions</h4>
+    <p>Premium features are billed in USD and activated by our staff via the support server. Purchases are final unless otherwise determined by RegX staff.</p>
+    <h4>4. Contact</h4>
+    <p>Questions can be directed to <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener">dsc.gg/regx-devs</a>.</p>
+  </article>
+</main>
+<script>
+  const glow = document.getElementById('cursor-glow');
+  document.addEventListener('mousemove', e => { glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`; });
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+</script>
+</body>
+</html>

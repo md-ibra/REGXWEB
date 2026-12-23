@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — RegX</title>
+<meta name="description" content="Privacy Policy for RegX Discord bot.">
+<link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="cursor-glow"></div>
+<nav class="glass-nav" id="navbar">
+  <a href="index.html" class="brand">
+    <img src="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384" alt="RegX" class="brand-avatar">
+    <span>RegX</span>
+  </a>
+  <a href="index.html" class="btn-liquid nav-cta">Back</a>
+</nav>
+<main class="legal-tabs" style="margin-top:130px">
+  <article class="legal-card">
+    <h3>Privacy Policy</h3>
+    <p class="legal-updated">Last Updated: October 2026</p>
+    <h4>1. Data We Collect</h4>
+    <p>RegX collects only the minimal data required to operate: server IDs, user IDs, channel IDs and configuration preferences.</p>
+    <h4>2. How We Use Data</h4>
+    <p>Data is used exclusively to maintain security settings, automod rules, moderation logs and premium subscriptions. We never sell your data.</p>
+    <h4>3. Data Retention</h4>
+    <p>Data is retained for as long as RegX remains in your server. You may request deletion at any time via our support server.</p>
+    <h4>4. Contact</h4>
+    <p>For privacy requests, join <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener">dsc.gg/regx-devs</a>.</p>
+  </article>
+</main>
+<script>
+  const glow = document.getElementById('cursor-glow');
+  document.addEventListener('mousemove', e => { glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`; });
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+</script>
+</body>
+</html>

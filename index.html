@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RegX — Multi-Purpose Discord Bot</title>
+<meta name="description" content="RegX — Multi-purpose Discord bot with Antinuke, Anti Raid, Anti Massban, Automod, Moderation, Utilities and Verification. Music coming soon.">
+<meta property="og:title" content="RegX — Multi-Purpose Discord Bot">
+<meta property="og:description" content="Antinuke, Anti Raid, Anti Massban, Automod, Moderation, Utilities and Verification. Built for scale, designed for Discord.">
+<meta property="og:image" content="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="aurora"><span></span><span></span><span></span><span></span></div>
+<div class="scroll-progress" id="scroll-progress"></div>
+<div id="cursor-glow"></div>
+
+<nav class="glass-nav" id="navbar">
+  <a href="#home" class="brand" data-route="home">
+    <img src="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384" alt="RegX" class="brand-avatar">
+    <span>RegX</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="#home" class="nav-link" data-route="home">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Home
+    </a>
+    <a href="#features" class="nav-link" data-route="features">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+      Features
+    </a>
+    <a href="#docs" class="nav-link" data-route="docs">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Docs
+    </a>
+    <a href="#premium" class="nav-link" data-route="premium">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.3 6.9L21 12l-5.7 2.1L13 21l-2.3-6.9L5 12l5.7-2.1L13 3z"/></svg>
+      Premium
+    </a>
+    <a href="#invite" class="nav-link" data-route="invite">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      Invite
+    </a>
+    <a href="#legal" class="nav-link" data-route="legal">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg>
+      Legal
+    </a>
+  </div>
+  <a href="https://ptb.discord.com/oauth2/authorize?client_id=1227631568298835999" target="_blank" rel="noopener" class="btn-liquid nav-cta">Invite Bot</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main id="app">
+
+<section class="route" id="route-home">
+  <header class="hero">
+    <div class="badge glass-pill">
+      <span class="pulse-dot"><i></i></span>
+      <span>Trusted by 25,000+ Users</span>
+    </div>
+
+    <h1 class="hero-title">
+      Elevate your<br><span class="hero-grad">community.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Antinuke, Anti Raid, Anti Massban, Automod, Moderation, Utilities and Verification —
+      built for scale, designed for Discord.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://ptb.discord.com/oauth2/authorize?client_id=1227631568298835999" target="_blank" rel="noopener" class="btn-liquid btn-lg">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9a.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0c-.2-.4-.4-.9-.6-1.3a.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.7 4.4a.1.1 0 0 0 0 0C.5 9 0 13.6.1 18.1a.1.1 0 0 0 0 .1 20 20 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13 13 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0 12.1 12.1 0 0 0 12 0 .1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 20 20 0 0 0 6-3 .1.1 0 0 0 0-.1c.5-5.2-.9-9.7-3.5-13.7a.1.1 0 0 0 0 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-.9 2.4-2.2 2.4z"/></svg>
+        Add to Discord
+      </a>
+      <a href="#docs" class="btn-glass btn-lg" data-route="docs">Browse Commands</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><b>25K+</b><span>Users</span></div>
+      <div class="stat"><b>99.9%</b><span>Uptime</span></div>
+    </div>
+
+    <div class="mobile-quick">
+      <a href="#features" class="mobile-quick-btn" data-route="features">Features</a>
+      <a href="#docs" class="mobile-quick-btn" data-route="docs">Docs</a>
+      <a href="#premium" class="mobile-quick-btn" data-route="premium">Premium</a>
+      <a href="#invite" class="mobile-quick-btn" data-route="invite">Invite</a>
+      <a href="#legal" class="mobile-quick-btn" data-route="legal">Legal</a>
+    </div>
+  </header>
+
+  <section class="marquee-section">
+    <p class="eyebrow">Trusted by leading communities</p>
+    <div class="marquee">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+    <p class="eyebrow loading-soon">Loading soon</p>
+  </section>
+</section>
+
+<section class="route" id="route-features">
+  <div class="page-head reveal">
+    <span class="section-tag">Features</span>
+    <h2>Everything your <span class="dim">server needs.</span></h2>
+    <p class="section-sub">Pick a category. No clutter, no endless scrolling.</p>
+  </div>
+
+  <div class="subnav reveal">
+    <button class="subnav-btn active" data-sub="security">Security</button>
+    <button class="subnav-btn" data-sub="automod">Automod</button>
+    <button class="subnav-btn" data-sub="moderation">Moderation</button>
+    <button class="subnav-btn" data-sub="utility">Utilities</button>
+    <button class="subnav-btn" data-sub="verification">Verification</button>
+    <button class="subnav-btn" data-sub="music">Music</button>
+  </div>
+
+  <div class="subpanels reveal" id="feature-panels">
+    <div class="subpanel active" data-panel="security">
+      <div class="feature-grid">
+        <article class="glass-card span-2">
+          <div class="card-top"><span class="card-ico">01</span><span class="card-num">01</span></div>
+          <p class="card-eyebrow">Antinuke</p>
+          <h3>Protect your server from destructive staff.</h3>
+          <p class="card-p">Monitors dangerous actions like mass channel, role and webhook changes and punishes offenders automatically.</p>
+          <div class="pills"><span class="pill">/antinuke</span><span class="pill">/whitelist</span><span class="pill">/multiwhitelist</span><span class="pill">/extraowner</span></div>
+        </article>
+        <article class="glass-card">
+          <div class="card-top"><span class="card-ico">02</span><span class="card-num">02</span></div>
+          <p class="card-eyebrow">Anti Raid</p>
+          <h3>Stop raids before they start.</h3>
+          <p class="card-p">Detects join floods, locks down the server and alerts staff instantly.</p>
+          <div class="pills"><span class="pill">?antiraid</span><span class="pill">?arsetup</span></div>
+        </article>
+        <article class="glass-card">
+          <div class="card-top"><span class="card-ico">03</span><span class="card-num">03</span></div>
+          <p class="card-eyebrow">Anti Massban</p>
+          <h3>Prevent mass bans and kicks.</h3>
+          <p class="card-p">Detects unusual ban and kick spikes and halts the offender automatically.</p>
+          <div class="pills"><span class="pill">Built-in protection</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="subpanel" data-panel="automod">
+      <div class="feature-grid">
+        <article class="glass-card span-2">
+          <div class="card-top"><span class="card-ico">01</span><span class="card-num">01</span></div>
+          <p class="card-eyebrow">Automod</p>
+          <h3>Automatic protection that never sleeps.</h3>
+          <p class="card-p">Blocks invites, links, spam, caps, bad words and more with customizable filters and whitelists.</p>
+          <div class="pills"><span class="pill">/automod</span><span class="pill">/amsetup</span><span class="pill">/amfilter</span><span class="pill">/amwhitelist</span><span class="pill">/amhistory</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="subpanel" data-panel="moderation">
+      <div class="feature-grid">
+        <article class="glass-card span-2">
+          <div class="card-top"><span class="card-ico">01</span><span class="card-num">01</span></div>
+          <p class="card-eyebrow">Moderation</p>
+          <h3>Every moderation tool your staff needs.</h3>
+          <p class="card-p">Ban, kick, timeout, warn, purge, lock, hide, role management and more.</p>
+          <div class="pills"><span class="pill">/ban</span><span class="pill">/kick</span><span class="pill">/mute</span><span class="pill">/warn</span><span class="pill">/purge</span><span class="pill">/lock</span><span class="pill">/hide</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="subpanel" data-panel="utility">
+      <div class="feature-grid">
+        <article class="glass-card span-2">
+          <div class="card-top"><span class="card-ico">01</span><span class="card-num">01</span></div>
+          <p class="card-eyebrow">Utilities</p>
+          <h3>Useful tools for every server.</h3>
+          <p class="card-p">Server info, user info, avatars, banners, roles, emojis and quality-of-life commands.</p>
+          <div class="pills"><span class="pill">/serverinfo</span><span class="pill">/userinfo</span><span class="pill">/avatar</span><span class="pill">/banner</span><span class="pill">/roleinfo</span><span class="pill">/stats</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="subpanel" data-panel="verification">
+      <div class="feature-grid">
+        <article class="glass-card span-2">
+          <div class="card-top"><span class="card-ico">01</span><span class="card-num">01</span></div>
+          <p class="card-eyebrow">Verification</p>
+          <h3>Keep bots and raiders out.</h3>
+          <p class="card-p">Verification system with role assignment and requirements.</p>
+          <div class="pills"><span class="pill">?verification setup</span><span class="pill">?verification status</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="subpanel" data-panel="music">
+      <div class="feature-grid">
+        <article class="glass-card span-2">
+          <div class="card-top"><span class="card-ico">SOON</span><span class="card-num">SOON</span></div>
+          <p class="card-eyebrow">Music</p>
+          <h3>Loading soon.</h3>
+          <p class="card-p">High-fidelity music playback is currently in development. Stay tuned for the launch.</p>
+          <div class="pills"><span class="pill">Coming Soon</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="route-docs">
+  <div class="page-head reveal">
+    <span class="section-tag">Documentation</span>
+    <h2>Commands & <span class="dim">reference.</span></h2>
+    <p class="section-sub">All active non-owner commands. Default prefix: <code>?</code></p>
+  </div>
+
+  <div class="docs-guide reveal">
+    <div class="guide-grid">
+      <div class="guide-card">
+        <span class="guide-ico">01</span>
+        <h4>How commands work</h4>
+        <p>Run slash commands from Discord's picker with <code>/command</code>. Prefix commands use <code>?</code> by default, or your server's custom prefix.</p>
+      </div>
+      <div class="guide-card">
+        <span class="guide-ico">02</span>
+        <h4>Prefix & No Prefix</h4>
+        <p>Change the server prefix with <code>/setprefix</code>. No-prefix access is a separate premium feature and is not the same as normal prefix access.</p>
+      </div>
+      <div class="guide-card">
+        <span class="guide-ico">03</span>
+        <h4>Options & arguments</h4>
+        <p>Slash options are entered as named fields. Prefix arguments are space-separated. Brackets like <code>[reason]</code> mean optional.</p>
+      </div>
+      <div class="guide-card">
+        <span class="guide-ico">04</span>
+        <h4>Prefix-only modules</h4>
+        <p>Anti Raid, Verification, Logging and Premium modules are prefix-only in the current build. They are marked below so you know which syntax to use.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="docs-wrap reveal">
+    <div class="docs-top">
+      <div class="docs-switch">
+        <button class="docs-switch-btn active" data-syntax="slash">Slash</button>
+        <button class="docs-switch-btn" data-syntax="prefix">Prefix</button>
+      </div>
+      <div class="docs-search">
+        <input type="text" id="cmd-search" placeholder="Search commands..." autocomplete="off">
+      </div>
+    </div>
+
+    <div class="docs-body">
+      <aside class="docs-side">
+        <p class="docs-side-label">Server Management</p>
+        <button class="docs-cat active" data-cat="moderation">Moderation <span>22</span></button>
+        <button class="docs-cat" data-cat="automod">Automod <span>8</span></button>
+        <button class="docs-cat" data-cat="antinuke">Antinuke <span>4</span></button>
+        <button class="docs-cat" data-cat="antiraid">Anti Raid <span>2</span></button>
+        <button class="docs-cat" data-cat="verification">Verification <span>1</span></button>
+        <button class="docs-cat" data-cat="logging">Logging <span>1</span></button>
+
+        <p class="docs-side-label">Information & Setup</p>
+        <button class="docs-cat" data-cat="utility">Utility <span>20</span></button>
+        <button class="docs-cat" data-cat="information">Information <span>4</span></button>
+        <button class="docs-cat" data-cat="premium">Premium <span>6</span></button>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-main-head">
+          <h3 id="docs-cat-title">Moderation</h3>
+          <p id="docs-cat-desc">Bans, kicks, timeouts, warnings, channel controls and role management.</p>
+        </div>
+
+        <div class="cmd-list" id="cmd-list"></div>
+
+        <div class="docs-banner">
+          <span>One command surface for your whole server.</span>
+          <a href="#features" data-route="features">Browse features ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="route-premium">
+  <div class="page-head reveal">
+    <span class="section-tag">Premium</span>
+    <h2>Go <span class="hero-grad">Premium.</span></h2>
+    <p class="section-sub">Unlock powerful protection and exclusive tools for your server.</p>
+  </div>
+
+  <div class="pricing-wrap reveal">
+    <div class="pricing-grid">
+      <article class="price-card">
+        <h3 class="price-name">RegX Free</h3>
+        <p class="price-desc">Essential protection for every server</p>
+        <div class="price-amount"><b>$0</b><span>/forever</span></div>
+        <ul class="price-list">
+          <li>Antinuke</li>
+          <li>Anti Raid</li>
+          <li>Anti Massban</li>
+          <li>Automod</li>
+          <li>Moderation</li>
+          <li>Utilities</li>
+          <li>Verification</li>
+        </ul>
+        <a href="https://ptb.discord.com/oauth2/authorize?client_id=1227631568298835999" target="_blank" rel="noopener" class="price-btn price-btn-dark">Add to Discord</a>
+      </article>
+
+      <article class="price-card price-card-premium">
+        <div class="price-badge">Popular</div>
+        <h3 class="price-name">RegX Premium</h3>
+        <p class="price-desc">Everything in Free, plus advanced power</p>
+        <div class="price-amount"><b>$2.50</b><span>/month</span></div>
+        <ul class="price-list">
+          <li>Everything in Free</li>
+          <li>Custom Branding</li>
+          <li>Priority Support</li>
+          <li>Mass ban protection</li>
+          <li>Anti betray <i>(Coming soon)</i></li>
+          <li>No Prefix</li>
+        </ul>
+        <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener" class="price-btn price-btn-premium">Get Premium</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="route-invite">
+  <div class="page-head reveal">
+    <span class="section-tag">Invite</span>
+    <h2>Bring RegX <span class="hero-grad">Home.</span></h2>
+    <p class="section-sub">One click. No setup required.</p>
+  </div>
+
+  <div class="invite-wrap reveal">
+    <div class="invite-card">
+      <div class="invite-glow"></div>
+      <div class="invite-logo-ring">
+        <img src="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384" alt="RegX" class="invite-logo">
+      </div>
+      <h3 class="invite-name">RegX</h3>
+      <p class="invite-desc">
+        Secure your server with Antinuke, Anti Raid, Anti Massban, Automod, Moderation, Utilities and Verification. Invite RegX in one click.
+      </p>
+
+      <a href="https://ptb.discord.com/oauth2/authorize?client_id=1227631568298835999" target="_blank" rel="noopener" class="invite-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="invite-btn-ico"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9a.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0c-.2-.4-.4-.9-.6-1.3a.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.7 4.4a.1.1 0 0 0 0 0C.5 9 0 13.6.1 18.1a.1.1 0 0 0 0 .1 20 20 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13 13 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0 12.1 12.1 0 0 0 12 0 .1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 20 20 0 0 0 6-3 .1.1 0 0 0 0-.1c.5-5.2-.9-9.7-3.5-13.7a.1.1 0 0 0 0 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-.9 2.4-2.2 2.4z"/></svg>
+        Invite RegX
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="route-legal">
+  <div class="page-head reveal">
+    <span class="section-tag">Legal</span>
+    <h2>Policies & <span class="dim">terms.</span></h2>
+    <p class="section-sub">Everything you need to know about how RegX handles your data.</p>
+  </div>
+
+  <div class="legal-tabs reveal">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-legal="privacy">Privacy Policy</button>
+      <button class="tab-btn" data-legal="terms">Terms of Service</button>
+    </div>
+
+    <div class="tab-panels">
+      <div class="tab-panel active" data-legal-panel="privacy">
+        <article class="legal-card">
+          <h3>Privacy Policy</h3>
+          <p class="legal-updated">Last Updated: October 2026</p>
+          <h4>1. Data We Collect</h4>
+          <p>RegX collects only the minimal data required to operate: server IDs, user IDs, channel IDs and configuration preferences.</p>
+          <h4>2. How We Use Data</h4>
+          <p>Data is used exclusively to maintain security settings, automod rules, moderation logs and premium subscriptions. We never sell your data.</p>
+          <h4>3. Data Retention</h4>
+          <p>Data is retained for as long as RegX remains in your server. You may request deletion at any time via our support server.</p>
+          <h4>4. Contact</h4>
+          <p>For privacy requests, join <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener">dsc.gg/regx-devs</a>.</p>
+        </article>
+      </div>
+
+      <div class="tab-panel" data-legal-panel="terms">
+        <article class="legal-card">
+          <h3>Terms of Service</h3>
+          <p class="legal-updated">Last Updated: October 2026</p>
+          <h4>1. Usage Agreement</h4>
+          <p>By inviting RegX to your server or interacting with the bot, you agree to these Terms. RegX is provided "as is" without warranties of any kind.</p>
+          <h4>2. Acceptable Use</h4>
+          <p>You may not abuse the bot, attempt to exploit bugs or rate limits, or use it for illegal, harmful or harassing activity.</p>
+          <h4>3. Premium Subscriptions</h4>
+          <p>Premium features are billed in USD and activated by our staff via the support server. Purchases are final unless otherwise determined by RegX staff.</p>
+          <h4>4. Contact</h4>
+          <p>Questions can be directed to <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener">dsc.gg/regx-devs</a>.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="brand" data-route="home">
+        <img src="https://media.discordapp.net/attachments/1584554394135822357/1585328733500211360/image.png?ex=6b2d43f0&is=6b2bf270&hm=9d811fddb54a056c1804077399e0a7c7e3523cd4e9d0879fa9762c579825d699&format=webp&quality=lossless&width=384&height=384" class="brand-avatar" alt="RegX">
+        <span>RegX</span>
+      </a>
+      <p>The reliable solution for high-fidelity protection, moderation and server utilities.</p>
+      <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener" class="btn-glass btn-sm">Join Support Server</a>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#features" data-route="features">Features</a>
+      <a href="#docs" data-route="docs">Documentation</a>
+      <a href="#premium" data-route="premium">Premium</a>
+      <a href="#invite" data-route="invite">Invite</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#legal" data-route="legal">Privacy Policy</a>
+      <a href="#legal" data-route="legal">Terms of Service</a>
+      <a href="https://dsc.gg/regx-devs" target="_blank" rel="noopener">Support Server</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-logo">REGX</p>
+    <p class="footer-copy">&copy; 2026 RegX. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
